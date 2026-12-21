@@ -20,13 +20,29 @@ The data mixes Arabic letters (about 85% of comments), Arabizi, French and emoji
 | Train / validation split | 90% / 10% |
 | Batches | 32 pieces of 64 characters |
 
+## Model
+| Setting | Value |
+|---|---|
+| Context | 64 characters |
+| Numbers per character (embedding) | 128 |
+| Transformer blocks | 4 |
+| Attention heads per block | 4 |
+| Parameters | 848,573 |
+| Training | 5,000 steps, AdamW, learning rate 0.001, T4 GPU |
+
 ## Results so far
 | Model | Validation loss |
 |---|---|
-| Random start | 5.64 |
-| Bigram (sees only the last character) | **2.77** (baseline to beat) |
+| Untrained model | about 5.4 |
+| Bigram (sees only the last character) | 2.77 |
+| **GPT (sees the last 64 characters)** | **1.96** |
 
-The bigram model writes text that looks like Arabic, but most words are not real, because it sees only one character.
+**Bigram output:** looks like Arabic, but the words are not real, because it sees only one character.
+
+**GPT output** (start: `ربي`):
+> ان ندبحم بناء الله ربي يحفظكم وين شهب القانون ويققدوك في المرض لنا عقولهم زوافية وبارك الله فرجو اللهم فيكم و العالمين 💪
+
+The GPT writes real Darija phrases like `ربي يحفظكم` and `بارك الله فيكم`. Some words are still not real, and the sentences have no clear meaning yet.
 
 ## Progress
 - [x] Load and clean the data
@@ -34,9 +50,9 @@ The bigram model writes text that looks like Arabic, but most words are not real
 - [x] Training batches
 - [x] Train the bigram baseline (validation loss 2.77)
 - [x] Attention, many heads and feed-forward
-- [ ] Transformer block and full GPT
-- [ ] Train the GPT and compare with the baseline
-- [ ] Experiments (only Arabic letters vs all comments, model size)
+- [x] Transformer block and full GPT
+- [x] Train the GPT and compare with the baseline (validation loss 1.96)
+- [ ] Experiments (longer training, model size, only Arabic letters vs all comments)
 - [ ] Demo
 
 ## Tools
